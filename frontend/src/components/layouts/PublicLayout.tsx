@@ -14,6 +14,14 @@ export default function PublicLayout() {
         return <Navigate to="/admin" replace />;
     }
 
+    if (user?.role === "ORGANIZER") {
+        return <Navigate to="/organizer" replace />;
+    }
+
+    if (user?.role === "STAFF") {
+        return <Navigate to="/staff/attendance" replace />;
+    }
+
     // Student navigation belongs exclusively to the protected student shell.
     // This prevents QR/profile controls from appearing on public and auth pages.
     if (user) {

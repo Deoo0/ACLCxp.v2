@@ -47,6 +47,9 @@ class EventViewSet(viewsets.ModelViewSet):
 
     def get_queryset(self):
         queryset = visible_events(Event.objects.select_related("category").prefetch_related("teams__house"), self.request.user)
+        if (self.request.query_params.get("mine") == "true" and self.request.user.is_authenticated
+                and self.request.user.role in ("ORGANIZER", "ADMIN")):
+            queryset = queryset.filter(organizer=self.request.user)
         if self.request.user.is_authenticated:
             queryset = queryset.annotate(registration_status=Subquery(EventRegistration.objects.filter(event=OuterRef("pk"), user=self.request.user).values("status")[:1]))
         if self.action == "list":

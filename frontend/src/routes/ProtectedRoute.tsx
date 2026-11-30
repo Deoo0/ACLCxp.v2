@@ -65,7 +65,11 @@ export default function ProtectedRoute({ children, roles }: ProtectedRouteProps)
     const redirectPath =
       user?.role === "ADMIN"
         ? "/admin"
-        : user && ["STAFF", "ORGANIZER"].includes(user.role) ? "/staff/attendance" : "/dashboard";
+        : user?.role === "ORGANIZER"
+          ? "/organizer"
+          : user?.role === "STAFF"
+            ? "/staff/attendance"
+            : "/dashboard";
 
     return (
       <>

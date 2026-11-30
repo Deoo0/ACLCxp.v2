@@ -12,7 +12,9 @@ export default function PublicRoute({ children }: { children: React.ReactNode })
   if (isAuthenticated) {
   if (user?.role === "ADMIN") {
     return <Navigate to="/admin" replace />;
-  } else if (user && ["STAFF", "ORGANIZER"].includes(user.role)) {
+  } else if (user?.role === "ORGANIZER") {
+    return <Navigate to="/organizer" replace />;
+  } else if (user?.role === "STAFF") {
     return <Navigate to="/staff/attendance" replace />;
   } else {
     // Auth state is set before LoginPage's navigate call completes. Sending a

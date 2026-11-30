@@ -65,8 +65,8 @@ export default function OngoingEvents() {
   const categories = useApi<PageData>("/events/categories/?page_size=100");
   const query = useApi<PageData>(`/events/?upcoming=true&page_size=12&category=${category}&page=${page}`);
   const { user } = useAuth();
-  const destination = user?.role === 'STUDENT' ? '/events' : user?.role === 'ADMIN' ? '/admin/events' : '/login';
-  const action = user?.role === 'STUDENT' || user?.role === 'ADMIN' ? 'Explore event' : 'Log in to join';
+  const destination = user?.role === 'STUDENT' ? '/events' : user?.role === 'ADMIN' ? '/admin/events' : user?.role === 'ORGANIZER' ? '/organizer/events' : '/login';
+  const action = ['STUDENT', 'ADMIN', 'ORGANIZER'].includes(user?.role || '') ? 'Explore event' : 'Log in to join';
 
   return <section id="events" className="relative scroll-mt-24 overflow-hidden bg-neutral-950 px-5 py-16 text-white sm:py-24">
     <div aria-hidden="true" className="pointer-events-none absolute -left-36 top-0 h-80 w-80 rounded-full bg-amber-300/[.035] blur-3xl" />

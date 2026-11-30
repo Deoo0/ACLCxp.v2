@@ -121,6 +121,21 @@ class EventsWorkflowTests(TestCase):
         self.client.force_authenticate(user)
         return self.client.post(self.url + "cancel-registration/", {"reason": "Schedule conflict"}, format="json")
 
+    def test_mine_filter_returns_only_own_events(self):
+        data = event_data(self.category)
+        data["slug"] = "other-organizer-event"
+        self.client.force_authenticate(self.other_organizer)
+        self.assertEqual(self.client.post("/api/events/", data, format="json").status_code, 201)
+        self.client.force_authenticate(self.organizer)
+        response = self.client.get("/api/events/?mine=true")
+        self.assertEqual(response.data["count"], 1, response.data)
+        self.assertEqual(response.data["data"][0]["id"], self.event.pk)
+        response = self.client.get("/api/events/")
+        self.assertEqual(response.data["count"], 2, response.data)
+        self.client.force_authenticate(self.admin)
+        response = self.client.get("/api/events/?mine=true")
+        self.assertEqual(response.data["count"], 0, response.data)
+
     def test_public_browsing_hides_drafts_and_private_events(self):
         for slug, status, visibility in [("draft", "DRAFT", "PUBLIC"), ("private", "PUBLISHED", "PRIVATE")]:
             data = event_data(self.category)
