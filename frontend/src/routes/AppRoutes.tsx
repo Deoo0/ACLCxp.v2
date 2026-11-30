@@ -18,6 +18,7 @@ const LoginPage = lazy(() => import("../pages/auth/LoginPage"));
 const RegisterPage = lazy(() => import("../pages/auth/RegisterPage"));
 
 const StaffAttendancePage = lazy(() => import("../pages/admin/StaffAttendancePage"));
+const OrganizerEventsPage = lazy(() => import("../pages/organizer/EventsPage"));
 const MeritSheetPage = lazy(() => import("../pages/student/MeritSheetPage"));
 const Dashboard = lazy(() => import("../pages/student/DashboardPage"));
 const ProfilePage = lazy(() => import("../pages/student/ProfilePage"));
@@ -40,6 +41,7 @@ const AuditLogs = lazy(() => import("../pages/admin/AuditLogsPage"));
 import PublicLayout from "../components/layouts/PublicLayout";
 const UserLayout = lazy(() => import("../components/layouts/UserLayout"));
 const AdminLayout = lazy(() => import("../components/layouts/AdminLayout"));
+const OrganizerLayout = lazy(() => import("../components/layouts/OrganizerLayout"));
 import PageTransition from "../components/feedback/PageTransition";
 
 export default function AppRoutes() {
@@ -100,6 +102,18 @@ export default function AppRoutes() {
             </PublicRoute>
           }
         />
+
+        <Route
+          path="/organizer"
+          element={
+            <ProtectedRoute roles={["ORGANIZER"]}>
+              <OrganizerLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<OrganizerEventsPage />} />
+          <Route path="events" element={<OrganizerEventsPage />} />
+        </Route>
 
         <Route
           path="/admin"

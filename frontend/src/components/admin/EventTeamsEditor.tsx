@@ -11,7 +11,7 @@ const control = "min-h-11 rounded-lg border border-white/15 bg-neutral-950 px-3 
 
 export default function EventTeamsEditor({ value, onChange }: { value: string; onChange: (value: string) => void }) {
   const teams: EventTeam[] = JSON.parse(value || "[]");
-  const houses = useApi<PageData>("/admin/houses/?page_size=100");
+  const houses = useApi<PageData>("/houses/");
   const save = (next: EventTeam[]) => onChange(JSON.stringify(next));
   const update = (index: number, data: Partial<EventTeam>) => save(teams.map((team, i) => i === index ? { ...team, ...data } : team));
   return <div className="space-y-4">

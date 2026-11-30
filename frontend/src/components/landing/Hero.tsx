@@ -8,7 +8,7 @@ const houses = [
 
 export default function Hero() {
   const { user } = useAuth();
-  const destination = user?.role === "ADMIN" ? "/admin" : user?.role === "STUDENT" ? "/dashboard" : "/register";
+  const destination = user?.role === "ADMIN" ? "/admin" : user?.role === "ORGANIZER" ? "/organizer" : user?.role === "STAFF" ? "/staff/attendance" : user?.role === "STUDENT" ? "/dashboard" : "/register";
 
   return <section className="relative min-h-[100svh] overflow-hidden bg-neutral-950 text-white">
     {/* Mobile focuses the pillars and student; desktop keeps the full right-hand illustration. */}
