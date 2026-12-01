@@ -9,4 +9,5 @@ REST_FRAMEWORK = {**REST_FRAMEWORK, "DEFAULT_THROTTLE_CLASSES": [],
                   "DEFAULT_THROTTLE_RATES": {**REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"],
                                               "ticket_verification": "10000/minute",
                                               "student_verification": "10000/minute",
-                                              "account_activation": "10000/hour"}}
+                                              "account_activation": "10000/hour",
+                                              "ai_ask": "100000/hour"}}

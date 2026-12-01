@@ -15,6 +15,7 @@ import {
   Notice,
   button,
 } from "../../components/admin/ConsoleUI";
+import AskPanel from "../../components/admin/AskPanel";
 interface Overview {
   students: number;
   events: number;
@@ -78,6 +79,7 @@ export default function DashboardPage() {
           );
         })}
       </div>
+      <AskPanel />
       <div className="grid gap-6 xl:grid-cols-2">
         <Panel>
           <h2 className="mb-5 font-semibold text-white">House standings</h2>

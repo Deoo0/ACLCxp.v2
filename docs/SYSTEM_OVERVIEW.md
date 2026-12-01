@@ -28,7 +28,7 @@ flowchart LR
 
 The repository documents Vercel for the frontend, Render for Django, and Neon for PostgreSQL. Those are deployment choices, not separate pieces of business logic.
 
-**Your AI coding subscription is not a runtime dependency of this application.** The inspected application uses ordinary React, Django, and database code. The support chat matches keywords to answers stored in its source. The old `apps.ai` backend is kept for migration history and is not mounted as a current API. Hosting and database services have their own accounts and billing, independent of the tool used to write the code.
+**Your AI coding subscription is not a runtime dependency of this application.** The inspected application uses ordinary React, Django, and database code, with two deliberate exceptions: the support chat matches keywords to answers stored in its source, and the admin dashboard's "Ask your data" box translates a question into a fixed query specification that Django validates before running (see [the AI analytics guide](ai-analytics.md)). Neither depends on an AI coding subscription. Hosting and database services have their own accounts and billing, independent of the tool used to write the code.
 
 ## 2. The vocabulary you will see in the code
 
@@ -101,11 +101,11 @@ aclcxp/
 | `analytics` | Admin console, student reports, attendance operations, scoring helpers, settings, audit logs | `backend/apps/analytics/urls.py`, `console.py`, `portal.py`, `operations.py` |
 | `core` | Shared models, permissions, errors, pagination, media storage and field limits | `backend/apps/core/` |
 | `notifications` | Notification/email record definitions and migration history | `backend/apps/notifications/models.py` |
-| `ai` | Migration history for removed AI tables | `backend/apps/ai/migrations/` |
+| `ai` | Admin "ask your data" analytics: question-to-query translation and ORM execution, plus older migration history | `backend/apps/ai/views.py`, `backend/apps/ai/urls.py` |
 
 The name `analytics` understates its role: it contains many operational features, including attendance and points writes. Do not assume all attendance logic is inside `apps/attendance` or all scoring logic is inside `apps/results`.
 
-An installed Django app is not necessarily an exposed feature. Check `backend/config/urls.py` and its included URL files to see which handlers actually receive requests. Notifications and AI have no direct URL include there.
+An installed Django app is not necessarily an exposed feature. Check `backend/config/urls.py` and its included URL files to see which handlers actually receive requests. Notifications has no direct URL include there; `ai` is mounted as `/api/ai/`.
 
 ## 4. The records and how they connect
 
@@ -360,6 +360,7 @@ The root file is `backend/config/urls.py`. It includes module URLs, and DRF rout
 | `/api/admin/` | Users, roster, tickets, houses, matchups, results, attendance, points, audit, settings, dashboard |
 | `/api/attendance/` | Identity preview and daily approval |
 | `/api/portal/` | Student summary, merit, attendance overview/history and pass |
+| `/api/ai/` | Admin natural-language analytics: `POST /api/ai/ask/` translates a question into a validated query and runs it |
 
 API shapes are not completely uniform: auth commonly returns a `data` envelope, while some portal endpoints return direct objects. Paginated responses use the shared pagination code. Check the exact response consumed by a page before adding another wrapper or assuming every endpoint has the same structure.
 
@@ -380,6 +381,8 @@ Configuration changes behavior without editing the application itself. Backend s
 | `CSRF_TRUSTED_ORIGINS` | Trusted origins for CSRF-protected operations such as Django admin |
 | `MEDIA_ROOT` | Local upload location |
 | `MIGRATION_DATABASE_URL` | Optional alternate connection used by the deployment migration step |
+| `GROQ_API_KEY` | Groq API key for the admin "ask your data" analytics; the endpoint returns 503 without it |
+| `GROQ_AI_MODEL` | Optional Groq model override for the analytics translator; default `openai/gpt-oss-120b` |
 | `VITE_API_URL` | Backend origin, without `/api` |
 | `VITE_API_TIMEOUT_MS` | Optional frontend request timeout; default 20 seconds |
 
@@ -498,8 +501,8 @@ You understand a feature when you can answer: **Which screen starts it? Which en
 
 The codebase contains remnants of earlier designs. These are navigation notes, not a full defect audit:
 
-- `docs/AI_SETUP_CHATBOT.md` describes older AI setup; the current support chat is a local keyword FAQ and the AI backend has no mounted API.
-- Several support-chat answers describe older signup, scanning or password workflows. Use actual registration and staff-attendance code as the source of truth.
+- `docs/AI_SETUP_CHATBOT.md` describes older AI chatbot setup; the current support chat is a local keyword FAQ. The separate admin analytics feature (`POST /api/ai/ask/`) is described in [the AI analytics guide](ai-analytics.md).
+- The support chat's answers are a hardcoded keyword list in `frontend/src/components/ui/SupportChat.tsx`, corrected against the registration and staff-attendance code in November 2026. They are not a source of truth — if the FAQ and that code disagree, follow the code.
 - The legacy registration helper and endpoint are not the ticket-verified activation flow.
 - Some role names, model comments and unused page files outlive their original implementation. A page file's existence does not mean it is routed.
 - Models for scan logs or email logs do not establish that every attempted scan is logged or that automated email delivery exists. Follow the actual creation calls and mounted handlers.

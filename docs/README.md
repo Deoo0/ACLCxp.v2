@@ -10,6 +10,7 @@ Start with [Understanding the whole system](SYSTEM_OVERVIEW.md) for a beginner-f
 - [Student pass and leaderboard](student-pass-and-leaderboard.md)
 - [Events and registration API](events-registration-api.md)
 - [Admin console](admin-console.md)
+- [Admin AI analytics ("ask your data")](ai-analytics.md)
 - [Attendance usability](admin-attendance-usability.md)
 - [Ticket QR validation](ticket-qr-validation.md)
 - [Tournament brackets](tournament-brackets.md)

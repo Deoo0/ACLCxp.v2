@@ -48,6 +48,7 @@ REST_FRAMEWORK = {
         "ticket_verification": "15/minute",
         "student_verification": "15/minute",
         "account_activation": "8/hour",
+        "ai_ask": "60/hour",
     },
 }
 
