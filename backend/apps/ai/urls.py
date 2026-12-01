@@ -1,7 +1,6 @@
 from django.urls import path
-
-# from .views import chat
+from .views import ask
 
 urlpatterns = [
-    # path("chat/", chat, name="ai-chat"),
+    path("ask/", ask, name="ai-ask"),
 ]
