@@ -92,7 +92,7 @@ export default function Footer() {
                 </div>
 
                 {/* Bottom Section - Copyright */}
-                <div className="text-sm text-white" style={{ fontFamily: 'Inter' }}>
+                <div className="text-sm text-white" style={{ fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" }}>
                     © 2026 ACLCxp. All rights reserved.
                 </div>
             </div>

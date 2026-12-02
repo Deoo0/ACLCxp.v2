@@ -30,15 +30,22 @@
   --card-border: rgba(255,255,255,0.04);
 }
 
-/* Fonts */
+/* Fonts
+   font-display: swap → the browser paints text immediately in the fallback
+   stack below and swaps in the real font once it arrives, so users on slow
+   connections always see readable content instead of blank space. */
 @font-face {
   font-family: "Xirod";
+  font-style: normal;
+  font-weight: 400;
   font-display: swap;
   src: url("/fonts/Xirod.otf") format("opentype");
 }
 
 @font-face {
   font-family: "ArcadeClassic";
+  font-style: normal;
+  font-weight: 400;
   font-display: swap;
   src: url("/fonts/ArcadeClassic.TTF") format("truetype");
 }
