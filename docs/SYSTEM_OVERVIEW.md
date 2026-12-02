@@ -28,7 +28,7 @@ flowchart LR
 
 The repository documents Vercel for the frontend, Render for Django, and Neon for PostgreSQL. Those are deployment choices, not separate pieces of business logic.
 
-**Your AI coding subscription is not a runtime dependency of this application.** The inspected application uses ordinary React, Django, and database code, with two deliberate exceptions: the support chat matches keywords to answers stored in its source, and the admin dashboard's "Ask your data" box translates a question into a fixed query specification that Django validates before running (see [the AI analytics guide](ai-analytics.md)). Neither depends on an AI coding subscription. Hosting and database services have their own accounts and billing, independent of the tool used to write the code.
+**Your AI coding subscription is not a runtime dependency of this application.** The inspected application uses ordinary React, Django, and database code, with two deliberate exceptions: the support chat matches keywords to answers stored in its source, and the admin dashboard's "Ask your data" box translates a question into a fixed query specification that Django validates before running (see §9 of the [feature guide](FEATURE_GUIDE.md)). Neither depends on an AI coding subscription. Hosting and database services have their own accounts and billing, independent of the tool used to write the code.
 
 ## 2. The vocabulary you will see in the code
 
@@ -237,7 +237,7 @@ For example, linking Intramurals and ACLC Week to `2026-2027` combines their cha
 
 Closing retains records and prevents further operational changes. Export creates a reporting ZIP with records, CSVs, artwork where available, and a manifest. Purge is a separate deletion workflow with export validation and confirmation. Linked academic-year seasons cannot be purged through this workflow because their history is needed for championship totals.
 
-A season export is **not a complete restorable database backup**. The application has no automatic archive import/restore feature. See [the season guide](seasons.md) before performing either archival or deletion work.
+A season export is **not a complete restorable database backup**. The application has no automatic archive import/restore feature. See §1 of the [feature guide](FEATURE_GUIDE.md) before performing either archival or deletion work.
 
 ## 7. Events and registration
 
@@ -312,7 +312,7 @@ Reporting counts transactions where **`is_approved=True` and `is_reversed=False`
 
 `House.total_points` is also updated by scoring operations, but portal/console championship reporting uses effective transaction aggregates. Treat the transactions as the scoring history; do not repair scores by editing a house counter alone. House awards remain credited to the house stored on the original transaction if a student later changes houses.
 
-Start with `backend/apps/analytics/operations.py`, `console.py`, `portal.py`, and `backend/apps/results/management.py`. Detailed behavior is in [the tournament guide](tournament-brackets.md) and [student pass and leaderboard guide](student-pass-and-leaderboard.md).
+Start with `backend/apps/analytics/operations.py`, `console.py`, `portal.py`, and `backend/apps/results/management.py`. Detailed behavior is in §4 and §7 of the [feature guide](FEATURE_GUIDE.md).
 
 ## 10. How the frontend is organized
 
@@ -396,7 +396,7 @@ Use your own private values; do not use the credentials or secret shipped in the
 - Production selects `DatabaseMediaStorage`, which stores image bytes in `UploadedImage` records and serves supported media through Django routes.
 - Thumbnail caches are in worker memory; they are temporary and are not the durable originals.
 
-Keeping production uploads in PostgreSQL protects them from a web server's temporary disk disappearing. It also makes database backup size and capacity relevant to image storage. Existing local uploads may need preservation; see `backend/apps/core/management/commands/preserve_uploads.py` and [event photos](event-photos.md).
+Keeping production uploads in PostgreSQL protects them from a web server's temporary disk disappearing. It also makes database backup size and capacity relevant to image storage. Existing local uploads may need preservation; see `backend/apps/core/management/commands/preserve_uploads.py` and §10 of the [feature guide](FEATURE_GUIDE.md).
 
 `render_build.py` installs Python dependencies, collects static files and applies migrations. It does not configure all hosting settings, create your administrator, or guarantee backups. The documented deployment commands and environment setup are in [the deployment guide](free-testing-deployment.md).
 
@@ -434,7 +434,7 @@ npm run lint
 npm run build
 ```
 
-SQLite tests isolate behavior but cannot prove PostgreSQL row-lock concurrency. For database-specific validation, configure a dedicated `TEST_DATABASE_URL` and use `config.settings.test_postgres`; see [database readiness](database-production-readiness.md). UI scripts in `frontend/scripts/` have their own setup requirements—read a script and its associated guide before running it.
+SQLite tests isolate behavior but cannot prove PostgreSQL row-lock concurrency. For database-specific validation, configure a dedicated `TEST_DATABASE_URL` and use `config.settings.test_postgres`; see §12 of the [feature guide](FEATURE_GUIDE.md). UI scripts in `frontend/scripts/` have their own setup requirements—read a script and its associated guide before running it.
 
 These are commands for future validation; no application test suite was run as part of writing this documentation.
 
@@ -501,7 +501,7 @@ You understand a feature when you can answer: **Which screen starts it? Which en
 
 The codebase contains remnants of earlier designs. These are navigation notes, not a full defect audit:
 
-- `docs/AI_SETUP_CHATBOT.md` describes older AI chatbot setup; the current support chat is a local keyword FAQ. The separate admin analytics feature (`POST /api/ai/ask/`) is described in [the AI analytics guide](ai-analytics.md).
+- The former `docs/AI_SETUP_CHATBOT.md` (removed; recoverable from git history) described a retired AI chatbot setup; the current support chat is a local keyword FAQ. The separate admin analytics feature (`POST /api/ai/ask/`) is described in §9 of the [feature guide](FEATURE_GUIDE.md).
 - The support chat's answers are a hardcoded keyword list in `frontend/src/components/ui/SupportChat.tsx`, corrected against the registration and staff-attendance code in November 2026. They are not a source of truth — if the FAQ and that code disagree, follow the code.
 - The legacy registration helper and endpoint are not the ticket-verified activation flow.
 - Some role names, model comments and unused page files outlive their original implementation. A page file's existence does not mean it is routed.
@@ -510,19 +510,14 @@ The codebase contains remnants of earlier designs. These are navigation notes, n
 
 ## 17. Guides to open for specific work
 
-| Task | Guide |
+| Task | Where to look |
 | --- | --- |
-| Prepare or close a competition season | [Seasons](seasons.md) |
-| Work on registration and event APIs | [Events and registration](events-registration-api.md) |
-| Understand administrator operations | [Admin console](admin-console.md) |
-| Work on the staff attendance experience | [Attendance usability](admin-attendance-usability.md) |
-| Work on passes and standings | [Student pass and leaderboard](student-pass-and-leaderboard.md) |
-| Work on ticket scanning | [Ticket QR validation](ticket-qr-validation.md) |
-| Work on tournament advancement | [Tournament brackets](tournament-brackets.md) |
-| Work on image upload and persistence | [Event photos](event-photos.md) |
-| Investigate requests, caching and performance | [Performance improvements](performance-improvements.md) |
-| Validate PostgreSQL and recovery assumptions | [Database production readiness](database-production-readiness.md) |
+| Seasons, passes, tickets, brackets, attendance, admin console, AI analytics, photos, performance, database readiness | [Feature guide](FEATURE_GUIDE.md) — §1 seasons, §3 tickets, §4 passes, §6 attendance, §7 brackets/points, §8 console, §9 AI, §10 photos, §11 performance, §12 scale readiness |
+| Endpoints, permissions, models, configuration | [API reference](API_REFERENCE.md) |
+| Setup, validation commands, QA harnesses, environment variables | [Getting started](GETTING_STARTED.md) |
 | Configure documented hosting | [Testing deployment](free-testing-deployment.md) |
+
+The per-feature documents this table used to list were consolidated into the feature guide and removed; recover them from git history if you need the original detail.
 
 ## 18. Keep these maintenance facts somewhere you control
 

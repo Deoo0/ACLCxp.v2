@@ -41,7 +41,10 @@ TRUST_PROXY_SSL_HEADER=True
 SECURE_SSL_REDIRECT=True
 DB_DISABLE_SERVER_SIDE_CURSORS=True
 DB_CONN_MAX_AGE=60
+GROQ_API_KEY=<Groq-API-key-for-admin-AI-analytics>
 ```
+
+`GROQ_API_KEY` powers the admin dashboard's "ask your data" box (`POST /api/ai/ask/`). Without it the endpoint responds 503 with "AI analytics is not configured." The key is read server-side only — never expose it in Vercel frontend variables (`VITE_*` values are bundled into public JavaScript) and never commit it. `GROQ_AI_MODEL` is an optional override; the default `openai/gpt-oss-120b` is known to work with a standard Groq key. See §9 of the [feature guide](FEATURE_GUIDE.md).
 
 Generate a secret locally from the repository root:
 

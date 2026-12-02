@@ -18,7 +18,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](frontend/package.json)
 [![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](backend/config/settings/base.py)
 
-[Getting Started](#local-setup) · [Features](#features) · [API Guide](docs/events-registration-api.md) · [Report a Bug](https://github.com/Deoo0/ACLCxp.v2/issues) · [Request a Feature](https://github.com/Deoo0/ACLCxp.v2/issues/new)
+[Getting Started](#local-setup) · [Features](#features) · [API Guide](docs/API_REFERENCE.md) · [Report a Bug](https://github.com/Deoo0/ACLCxp.v2/issues) · [Request a Feature](https://github.com/Deoo0/ACLCxp.v2/issues/new)
 
 </div>
 
@@ -51,7 +51,7 @@ Five houses compete across campus events. Administrators can manage their detail
 | Orange | Yellow | Green | Red | Blue |
 | `#DB5609` | `#FEF74E` | `#008330` | `#E20F16` | `#0884FE` |
 
-Approved points from seasons linked to the same academic year contribute to championship standings. See the [season guide](docs/seasons.md) for scoring scope and lifecycle rules.
+Approved points from seasons linked to the same academic year contribute to championship standings. See §1 of the [feature guide](docs/FEATURE_GUIDE.md) for scoring scope and lifecycle rules.
 
 ---
 
@@ -159,7 +159,7 @@ Run `npm run dev` and open `http://localhost:5173`. `VITE_API_URL` is the backen
 
 Sign in to the frontend with the superuser account. Use **Admin → Seasons** to create a season, open registration, populate the eligible student roster, and generate/distribute season tickets. Start the season to unlock dashboards for students with verified season access.
 
-Students require an eligible roster entry and a valid redeemed ticket for the current season. The registration stage permits restricted ticket-redemption access; draft and closed seasons lock student access. Staff and administrators can still sign in. See [Season administration](docs/seasons.md) for the full workflow.
+Students require an eligible roster entry and a valid redeemed ticket for the current season. The registration stage permits restricted ticket-redemption access; draft and closed seasons lock student access. Staff and administrators can still sign in. See §1 of the [feature guide](docs/FEATURE_GUIDE.md) for the full workflow.
 
 ## User roles
 
@@ -201,22 +201,17 @@ The included [testing deployment guide](docs/free-testing-deployment.md) uses th
 
 The repository provides `backend/render_build.py` for the backend build and `frontend/vercel.json` for client-side routing. Hosting targets describe the documented setup; automatic deployments and backups depend on the hosting project configuration.
 
-Select `config.settings.production` for the backend, configure private database and secret values plus allowed frontend origins, and set the frontend's `VITE_API_URL` before building. Production media uses database-backed storage. Review [Database production readiness](docs/database-production-readiness.md) and [Event photos](docs/event-photos.md) before deployment.
+Select `config.settings.production` for the backend, configure private database and secret values plus allowed frontend origins, and set the frontend's `VITE_API_URL` before building. Production media uses database-backed storage. Review §10 and §12 of the [feature guide](docs/FEATURE_GUIDE.md) before deployment.
 
 ## Documentation
 
+- [Getting Started](docs/GETTING_STARTED.md) — setup, validation commands, QA harnesses, deployment, environment variables, troubleshooting
+- [Feature Guide](docs/FEATURE_GUIDE.md) — every feature with its business rules and code locations
+- [API Reference](docs/API_REFERENCE.md) — endpoints, permissions, season gate, models, configuration
 - [Understanding the whole system: architecture, workflows, and learning path](docs/SYSTEM_OVERVIEW.md)
-- [Season lifecycle, access, and annual championship](docs/seasons.md)
-- [Student pass and leaderboard](docs/student-pass-and-leaderboard.md)
-- [Events and registration API](docs/events-registration-api.md)
-- [Admin console](docs/admin-console.md)
-- [Attendance usability](docs/admin-attendance-usability.md)
-- [Ticket QR validation](docs/ticket-qr-validation.md)
-- [Tournament brackets](docs/tournament-brackets.md)
-- [Event photos](docs/event-photos.md)
-- [Performance improvements](docs/performance-improvements.md)
+- [Free testing deployment: Vercel + Render + Neon](docs/free-testing-deployment.md)
 
-Feature-specific guides describe the operational workflows in more detail. Some older design documents may differ from the current implementation.
+The older per-feature guides were consolidated into the Feature Guide and removed; they remain recoverable from git history.
 
 ## Contributing
 
